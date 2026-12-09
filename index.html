@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Fight Arena - a small 3D fighting game prototype.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <title>Fight Arena – Prototype 01</title>
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <main id="game">
+    <div class="hud">
+      <section class="fighter-hud"><div class="name">PLAYER</div><div class="bar"><div id="player-health" class="fill player-fill"></div></div></section>
+      <div id="timer">60</div>
+      <section class="fighter-hud enemy-hud"><div class="name">CPU</div><div class="bar"><div id="enemy-health" class="fill enemy-fill"></div></div></section>
+    </div>
+    <div id="message">FIGHT ARENA</div>
+    <div class="bottom-ui">
+      <div class="movement">
+        <button data-action="left" aria-label="Move left">◀</button>
+        <button data-action="right" aria-label="Move right">▶</button>
+        <button data-action="jump" aria-label="Jump">⬆</button>
+      </div>
+      <div class="combat">
+        <button class="block" data-action="block">BLOCK</button>
+        <button data-action="punch">PUNCH</button>
+        <button data-action="kick">KICK</button>
+      </div>
+    </div>
+    <div class="desktop-help">A / D: Move · W: Jump · J: Punch · K: Kick · L: Block · R: Restart</div>
+    <button id="restart">RESTART</button>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
