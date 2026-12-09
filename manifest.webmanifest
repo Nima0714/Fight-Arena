@@ -1,10 +1,10 @@
 {
-  "name": "Fight Arena Prototype",
+  "name": "FIGHT ARENA",
   "short_name": "Fight Arena",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#101827",
-  "theme_color": "#101827",
+  "background_color": "#101522",
+  "theme_color": "#101522",
   "orientation": "landscape",
   "icons": []
 }

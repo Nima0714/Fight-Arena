@@ -1,40 +1,93 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="Fight Arena - a small 3D fighting game prototype.">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./style.css">
-  <title>Fight Arena – Prototype 01</title>
-  <script type="importmap">
-    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
-  </script>
+  <meta name="theme-color" content="#101522">
+  <title>FIGHT ARENA — Prototype 02</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main id="game">
-    <div class="hud">
-      <section class="fighter-hud"><div class="name">PLAYER</div><div class="bar"><div id="player-health" class="fill player-fill"></div></div></section>
-      <div id="timer">60</div>
-      <section class="fighter-hud enemy-hud"><div class="name">CPU</div><div class="bar"><div id="enemy-health" class="fill enemy-fill"></div></div></section>
-    </div>
-    <div id="message">FIGHT ARENA</div>
-    <div class="bottom-ui">
-      <div class="movement">
-        <button data-action="left" aria-label="Move left">◀</button>
-        <button data-action="right" aria-label="Move right">▶</button>
-        <button data-action="jump" aria-label="Jump">⬆</button>
+  <div id="game">
+    <canvas id="scene"></canvas>
+
+    <section id="menu" class="screen">
+      <div class="brand">FIGHT <span>ARENA</span><small>SHADOW CAMPAIGN</small></div>
+      <div class="menu-panel">
+        <div class="profile"><div class="avatar">⚔</div><div><b>WARRIOR</b><small>Campaign Fighter</small></div><div class="coins">🟡 <b id="menuCoins">0</b></div></div>
+        <button class="primary" id="playBtn">CONTINUE CAMPAIGN</button>
+        <div class="menu-grid">
+          <button id="fighterBtn">FIGHTER</button>
+          <button id="shopBtn">SHOP</button>
+          <button id="upgradeBtn">UPGRADE</button>
+          <button id="settingsBtn">SETTINGS</button>
+        </div>
+        <p class="hint">Defeat five rival warriors. Become the Arena Champion.</p>
       </div>
-      <div class="combat">
-        <button class="block" data-action="block">BLOCK</button>
-        <button data-action="punch">PUNCH</button>
-        <button data-action="kick">KICK</button>
+    </section>
+
+    <section id="campaign" class="screen hidden">
+      <header><button class="back" data-back>‹ BACK</button><div><b>SHADOW CAMPAIGN</b><small>Defeat every rival</small></div><div class="coins">🟡 <b id="campaignCoins">0</b></div></header>
+      <div id="enemyList" class="enemy-list"></div>
+    </section>
+
+    <section id="fight" class="hidden">
+      <div class="fight-top">
+        <div class="health-wrap"><label>YOU</label><div class="health"><i id="playerHealth"></i></div></div>
+        <div class="round-info"><b id="roundLabel">ROUND 1</b><strong id="timer">60</strong></div>
+        <div class="health-wrap enemy-health"><label id="enemyName">RIVAL</label><div class="health"><i id="cpuHealth"></i></div></div>
       </div>
-    </div>
-    <div class="desktop-help">A / D: Move · W: Jump · J: Punch · K: Kick · L: Block · R: Restart</div>
-    <button id="restart">RESTART</button>
-  </main>
-  <script type="module" src="./game.js"></script>
+      <div id="fightMessage"></div>
+      <button id="pauseBtn" class="pause">Ⅱ</button>
+      <div class="controls">
+        <div class="move-controls">
+          <button data-control="left">◀</button><button data-control="right">▶</button>
+        </div>
+        <div class="action-controls">
+          <button data-control="block" class="block">BLOCK</button>
+          <button data-control="punch" class="punch">PUNCH</button>
+          <button data-control="kick" class="kick">KICK</button>
+          <button data-control="special" class="special">SPECIAL</button>
+        </div>
+      </div>
+      <div class="desktop-help">A / D Move · J Punch · K Kick · L Block · I Special · Space Jump</div>
+    </section>
+
+    <section id="result" class="screen hidden">
+      <div class="result-card"><div class="result-emblem">⚔</div><h1 id="resultTitle">VICTORY</h1><p id="resultText">You won the match!</p><div class="reward" id="rewardText">+500 COINS</div><button class="primary" id="resultContinue">CONTINUE</button></div>
+    </section>
+
+    <section id="shop" class="screen hidden">
+      <header><button class="back" data-back>‹ BACK</button><div><b>WARRIOR SHOP</b><small>Spend your battle coins</small></div><div class="coins">🟡 <b id="shopCoins">0</b></div></header>
+      <div class="store-card"><div class="store-icon">🛡️</div><div><b>Iron Guard Armor</b><small>More defense · 350 coins</small></div><button data-buy="armor">BUY</button></div>
+      <div class="store-card"><div class="store-icon">⚔️</div><div><b>Warrior Blade</b><small>More attack · 450 coins</small></div><button data-buy="blade">BUY</button></div>
+      <div class="store-card"><div class="store-icon">🔥</div><div><b>Ember Aura</b><small>Special power style · 600 coins</small></div><button data-buy="aura">BUY</button></div>
+      <p class="hint">Purchased items are saved on this device.</p>
+    </section>
+
+    <section id="upgrade" class="screen hidden">
+      <header><button class="back" data-back>‹ BACK</button><div><b>TRAINING</b><small>Improve your fighter</small></div><div class="coins">🟡 <b id="upgradeCoins">0</b></div></header>
+      <div class="store-card"><div class="store-icon">💪</div><div><b>Attack Level <span id="attackLevel">1</span></b><small>Increase punch and kick damage · 300 coins</small></div><button data-upgrade="attack">UPGRADE</button></div>
+      <div class="store-card"><div class="store-icon">❤️</div><div><b>Health Level <span id="healthLevel">1</span></b><small>Increase maximum health · 300 coins</small></div><button data-upgrade="health">UPGRADE</button></div>
+      <div class="store-card"><div class="store-icon">⚡</div><div><b>Special Level <span id="specialLevel">1</span></b><small>Increase special attack · 400 coins</small></div><button data-upgrade="special">UPGRADE</button></div>
+    </section>
+
+    <section id="fighter" class="screen hidden">
+      <header><button class="back" data-back>‹ BACK</button><div><b>YOUR FIGHTER</b><small>Fantasy warrior</small></div></header>
+      <div class="fighter-card"><div class="fighter-symbol">♞</div><h2>ARENA WARRIOR</h2><p>Armor: <span id="armorStatus">Basic</span></p><p>Weapon: <span id="bladeStatus">Training Blade</span></p><p>Aura: <span id="auraStatus">None</span></p></div>
+    </section>
+
+    <section id="settings" class="screen hidden">
+      <header><button class="back" data-back>‹ BACK</button><div><b>SETTINGS</b><small>Game options</small></div></header>
+      <div class="store-card"><div><b>Sound & effects</b><small>Prototype audio is not included yet.</small></div><span>ON</span></div>
+      <div class="store-card"><div><b>Save data</b><small>Progress is stored in this browser.</small></div><span>LOCAL</span></div>
+    </section>
+
+    <section id="pause" class="screen hidden">
+      <div class="result-card"><h1>PAUSED</h1><button class="primary" id="resumeBtn">RESUME</button><button class="secondary" id="quitBtn">QUIT TO MENU</button></div>
+    </section>
+  </div>
+  <script type="module" src="game.js"></script>
 </body>
 </html>
